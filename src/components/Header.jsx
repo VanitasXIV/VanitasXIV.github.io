@@ -25,11 +25,13 @@ const Header = ({ isMenuOpen, setIsMenuOpen }) => {
         <audio ref={audioRef} loop>
           <source src="/NeoTokyo.mp3" type="audio/mpeg" />
         </audio>
-        <i className="fa-solid fa-music sound"></i>
-        <span>Sound</span>
-        <div className="on-off" onClick={toggleSound}>
+        <i className="fa-solid fa-music"></i>
+        <span className="sound-label">Sound</span>
+        <div className="on-off">
+          <span className="arrow-left" onClick={toggleSound}>◄</span>
           <span id="off" style={{ display: isPlaying ? 'none' : 'block' }}>OFF</span>
           <span id="on" style={{ display: isPlaying ? 'block' : 'none' }}>ON</span>
+          <span className="arrow-right" onClick={toggleSound}>►</span>
         </div>
       </div>
       
