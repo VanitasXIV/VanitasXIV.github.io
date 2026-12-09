@@ -5,7 +5,7 @@ function App() {
       <h1 style={{ fontFamily: 'var(--font-display)', color: 'var(--secondary-color)' }}>
         Portfolio v2 - React + TypeScript
       </h1>
-      <p style={{ color: 'var(--yellow)' }}>Base lista. Proximo paso: layout.</p>
+      <p style={{ color: 'var(--yellow)' }}>Base ready. Next step: layout.</p>
     </main>
   )
 }
