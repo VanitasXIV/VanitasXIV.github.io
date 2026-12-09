@@ -1,4 +1,5 @@
 import { Navbar } from './components/layout/Navbar/Navbar'
+import { Hero } from './components/sections/Hero/Hero'
 import { Panel } from './components/ui/Panel/Panel'
 import { SectionTitle } from './components/ui/SectionTitle/SectionTitle'
 import { NAV_LINKS } from './data/navigation'
@@ -10,9 +11,7 @@ function App() {
     <>
       <Navbar />
       <main>
-        <section id="home" style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}>
-          <p style={{ fontFamily: 'var(--font-display)', color: 'var(--color-cyan)' }}>Hero (3D) coming soon</p>
-        </section>
+        <Hero />
 
         {NAV_LINKS.map((link, index) => {
           const id = link.href.slice(1)

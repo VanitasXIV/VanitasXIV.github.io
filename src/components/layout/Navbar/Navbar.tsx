@@ -38,7 +38,7 @@ export function Navbar() {
         <a href="#home" className={styles.logo} onClick={closeMenu}>
           <img src="/images/letterLogo.png" alt="" width={36} height={36} />
           <span className={styles.logoText}>
-            <span className={styles.logoName}>Ivan</span>
+            <span className={styles.logoName}>Iván</span>
             <span className={styles.logoRole}>Software Dev</span>
           </span>
         </a>
