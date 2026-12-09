@@ -42,9 +42,9 @@ export const PROJECTS: Project[] = [
     id: 'kopi',
     title: 'Kopi - AI Chatbot',
     description:
-      'AI assistant that answers company questions from a knowledge base using Azure OpenAI, with a React chat interface and a Chrome extension that embeds it on any page. Winner of the Kopius Hackathon 2025.',
+      'AI chatbot for the company intranet that answers questions from a knowledge base. Team project: I built the React chat interface. 1st place at the Kopius Hackathon 2025.',
     category: 'Hackathon',
-    tags: ['React', 'TypeScript', 'Node.js', 'Azure OpenAI', 'Chrome Extension'],
+    tags: ['React', 'TypeScript', 'Node.js', 'LangChain', 'Azure OpenAI'],
     links: { code: 'https://github.com/VanitasXIV/Kopi' },
   },
   {

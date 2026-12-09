@@ -17,9 +17,10 @@ export function About() {
           </p>
           <p>
             Today I work full-time as a <strong className={styles.highlight}>{PROFILE.role}</strong> at{' '}
-            {PROFILE.company}, on the {PROFILE.client} account, testing web applications with manual and
-            automated tests. At the same time I'm studying {PROFILE.degree} at {PROFILE.university}, in
-            Argentina.
+            {PROFILE.company}, where I started in their QA Academy. I'm part of the team on the{' '}
+            {PROFILE.client} account, testing cmegroup.com and its iOS and Android apps. At the same time
+            I'm pursuing an{' '}
+            {PROFILE.degree} at {PROFILE.university}, in Argentina.
           </p>
           <p>
             I enjoy both sides of the work: building products and making sure they hold up. That mix of

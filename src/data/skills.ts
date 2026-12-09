@@ -23,7 +23,16 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'qa',
     title: 'QA & Testing',
-    skills: ['Manual testing', 'Test automation', 'Selenium', 'Postman', 'Vitest', 'TDD'],
+    skills: [
+      'Manual testing',
+      'Mobile testing',
+      'Regression testing',
+      'Selenium',
+      'Cucumber (BDD)',
+      'BrowserStack',
+      'Jenkins',
+      'Postman',
+    ],
   },
   {
     id: 'workflow',

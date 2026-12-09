@@ -44,7 +44,7 @@ export function Hero() {
           />
         </h1>
         <p className={styles.fullName}>Iván Gonzalo Gómez</p>
-        <p className={styles.tagline}>Software Architecture student · QA Analyst</p>
+        <p className={styles.tagline}>Computer Programming student · QA Analyst</p>
 
         <div className={styles.actions}>
           <Button href="#contact">Contact me</Button>
