@@ -1,13 +1,16 @@
 import { Navbar } from './components/layout/Navbar/Navbar'
 import { Section } from './components/layout/Section/Section'
+import { About } from './components/sections/About/About'
 import { Hero } from './components/sections/Hero/Hero'
+import { Skills } from './components/sections/Skills/Skills'
 import { Works } from './components/sections/Works/Works'
 import { Panel } from './components/ui/Panel/Panel'
 import { SectionTitle } from './components/ui/SectionTitle/SectionTitle'
 import { NAV_LINKS } from './data/navigation'
 
 // Sections that don't have their real component yet
-const PENDING_SECTIONS = NAV_LINKS.filter((link) => link.href !== '#works')
+const DONE_SECTIONS = ['#works', '#about', '#skills']
+const PENDING_SECTIONS = NAV_LINKS.filter((link) => !DONE_SECTIONS.includes(link.href))
 
 function App() {
   return (
@@ -16,6 +19,8 @@ function App() {
       <main>
         <Hero />
         <Works />
+        <About />
+        <Skills />
 
         {/* Temporary placeholders, replaced one by one in the next steps */}
         {PENDING_SECTIONS.map((link) => {

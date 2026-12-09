@@ -1,0 +1,67 @@
+.layout {
+  display: grid;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.bio {
+  display: grid;
+  gap: 1.25rem;
+  color: var(--color-text-muted);
+  font-size: 1.2rem;
+}
+
+/* First letter of the first paragraph as a big neon drop cap */
+.bio p:first-child::first-letter {
+  float: left;
+  margin: 0.1em 0.15em 0 0;
+  color: var(--color-red);
+  font-family: var(--font-display);
+  font-size: 3.2em;
+  font-weight: 900;
+  line-height: 0.8;
+  text-shadow: 0 0 18px rgb(247 80 73 / 0.5);
+}
+
+.highlight {
+  color: var(--color-yellow);
+  font-weight: 600;
+}
+
+/* ---------- ID card ---------- */
+
+.facts {
+  display: grid;
+  gap: 1rem;
+}
+
+.fact {
+  display: grid;
+  gap: 0.15rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed rgb(94 246 255 / 0.25);
+}
+
+.fact:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.label {
+  color: var(--color-cyan);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.value {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
