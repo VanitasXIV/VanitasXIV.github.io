@@ -1,0 +1,81 @@
+/*
+ * Angular button with two cut corners.
+ * Layers (bottom to top):
+ *   .button        -> filled with the accent color, acts as the 1px border
+ *   ::before       -> dark fill, inset 1px, so only the outline shows
+ *   ::after        -> accent fill that sweeps in on hover
+ *   .label         -> the text
+ */
+.button {
+  --accent: var(--color-red);
+  --cut: var(--cut-md);
+  --shape: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  background: var(--accent);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  clip-path: var(--shape);
+  transition: color var(--duration-base) ease;
+}
+
+.button::before,
+.button::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  clip-path: var(--shape);
+}
+
+.button::before {
+  z-index: -2;
+  background: var(--color-bg);
+}
+
+.button::after {
+  z-index: -1;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) ease;
+}
+
+.button:hover,
+.button:focus-visible {
+  color: var(--color-bg);
+}
+
+.button:hover::after,
+.button:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.label {
+  position: relative;
+}
+
+.primary {
+  --accent: var(--color-red);
+}
+
+.secondary {
+  --accent: var(--color-cyan);
+}

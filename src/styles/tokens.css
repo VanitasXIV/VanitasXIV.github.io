@@ -1,0 +1,32 @@
+/*
+ * Design tokens: every color, font and size the UI reuses.
+ * Components read these variables instead of hardcoding values.
+ */
+:root {
+  /* Palette (Cyberpunk 2077 inspired) */
+  --color-red: #f75049;
+  --color-cyan: #5ef6ff;
+  --color-yellow: #fcee09;
+  --color-bg: rgb(14, 14, 23);
+  --color-bg-elevated: rgb(22, 22, 36);
+  --color-text: #ffffff;
+  --color-text-muted: rgb(214, 208, 208);
+
+  /* Typography */
+  --font-body: 'Rajdhani', sans-serif;
+  --font-display: 'Orbitron', sans-serif;
+
+  /* Shapes */
+  --cut-sm: 8px;
+  --cut-md: 14px;
+  --cut-lg: 24px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+
+  /* Custom cursors */
+  --cursor-arrow: url('/cursor/arrow.png'), auto;
+  --cursor-pointer: url('/cursor/link.png'), pointer;
+  --cursor-beam: url('/cursor/beam.png'), text;
+}

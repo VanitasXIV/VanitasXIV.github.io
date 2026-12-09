@@ -1,0 +1,72 @@
+/*
+ * Framed box with the top-right corner cut off.
+ * Same layering trick as Button: the outer box is the border color,
+ * ::before paints the inner background 1px inside.
+ */
+.panel {
+  --accent: var(--color-red);
+  --cut: var(--cut-lg);
+  --shape: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    0 100%
+  );
+
+  position: relative;
+  isolation: isolate;
+  padding: 2rem 1.5rem 1.5rem;
+  background: var(--accent);
+  clip-path: var(--shape);
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--color-bg-elevated);
+  clip-path: var(--shape);
+}
+
+/* Short accent bar along the bottom-left edge */
+.panel::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 30%;
+  height: 4px;
+  background: var(--accent);
+}
+
+.label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.15rem 0.75rem;
+  background: var(--accent);
+  color: var(--color-bg);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.content {
+  position: relative;
+}
+
+.red {
+  --accent: var(--color-red);
+}
+
+.cyan {
+  --accent: var(--color-cyan);
+}
+
+.yellow {
+  --accent: var(--color-yellow);
+}
