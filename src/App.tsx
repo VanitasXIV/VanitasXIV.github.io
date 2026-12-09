@@ -1,29 +1,30 @@
 import { Navbar } from './components/layout/Navbar/Navbar'
+import { Section } from './components/layout/Section/Section'
 import { Hero } from './components/sections/Hero/Hero'
+import { Works } from './components/sections/Works/Works'
 import { Panel } from './components/ui/Panel/Panel'
 import { SectionTitle } from './components/ui/SectionTitle/SectionTitle'
 import { NAV_LINKS } from './data/navigation'
 
-// Temporary placeholder sections so the navbar has something to scroll through.
-// Each one gets replaced by its real component in the next steps.
+// Sections that don't have their real component yet
+const PENDING_SECTIONS = NAV_LINKS.filter((link) => link.href !== '#works')
+
 function App() {
   return (
     <>
       <Navbar />
       <main>
         <Hero />
+        <Works />
 
-        {NAV_LINKS.map((link, index) => {
+        {/* Temporary placeholders, replaced one by one in the next steps */}
+        {PENDING_SECTIONS.map((link) => {
           const id = link.href.slice(1)
+          const index = NAV_LINKS.indexOf(link) + 1
           return (
-            <section
-              key={id}
-              id={id}
-              aria-labelledby={`${id}-title`}
-              style={{ minHeight: '80vh', maxWidth: 1200, margin: '0 auto', padding: '4rem 1.5rem' }}
-            >
+            <Section key={id} id={id} labelledBy={`${id}-title`}>
               <SectionTitle
-                index={String(index + 1).padStart(2, '0')}
+                index={String(index).padStart(2, '0')}
                 eyebrow={link.label}
                 title={link.label}
                 id={`${id}-title`}
@@ -31,7 +32,7 @@ function App() {
               <Panel label="Placeholder">
                 <p>Content for this section comes in a later step.</p>
               </Panel>
-            </section>
+            </Section>
           )
         })}
       </main>
