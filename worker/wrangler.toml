@@ -1,0 +1,11 @@
+name = "portfolio-contact"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+# Public settings. Secrets (TURNSTILE_SECRET_KEY, RESEND_API_KEY) are NOT here:
+# locally they go in .dev.vars, in production use `npx wrangler secret put <NAME>`.
+[vars]
+ALLOWED_ORIGINS = "https://vanitasxiv.github.io,http://localhost:5173"
+TO_EMAIL = "ivangonzalogomez@gmail.com"
+# Resend's shared test sender. Replace it once you verify your own domain in Resend.
+FROM_EMAIL = "Portfolio <onboarding@resend.dev>"

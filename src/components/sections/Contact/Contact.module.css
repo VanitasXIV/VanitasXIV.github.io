@@ -1,0 +1,161 @@
+.layout {
+  display: grid;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 2fr 3fr;
+  }
+}
+
+/* ---------- Intro ---------- */
+
+.intro {
+  display: grid;
+  gap: 1.5rem;
+  color: var(--color-text-muted);
+  font-size: 1.2rem;
+}
+
+.email {
+  justify-self: start;
+  color: var(--color-cyan);
+  font-family: var(--font-display);
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  text-shadow: 0 0 12px rgb(94 246 255 / 0.4);
+}
+
+.email:hover,
+.email:focus-visible {
+  color: var(--color-yellow);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.social:hover,
+.social:focus-visible {
+  color: var(--color-red);
+}
+
+.socialIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* ---------- Form ---------- */
+
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.row {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 600px) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.label {
+  color: var(--color-yellow);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgb(252 238 9 / 0.3);
+  border-radius: 0;
+  background: rgb(0 0 0 / 0.3);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.05rem;
+  transition:
+    border-color var(--duration-fast),
+    box-shadow var(--duration-fast);
+}
+
+textarea.input {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-yellow);
+  box-shadow: 0 0 0 1px var(--color-yellow), 0 0 16px rgb(252 238 9 / 0.25);
+}
+
+/* Red only after the person has typed something invalid, not on an empty form */
+.input:user-invalid,
+.input[aria-invalid='true'] {
+  border-color: var(--color-red);
+}
+
+.fieldError {
+  color: var(--color-red);
+  font-size: 0.9rem;
+}
+
+/* Off-screen instead of display: none, which some bots detect */
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.status {
+  min-height: 1.5em;
+  font-weight: 600;
+}
+
+.success {
+  color: var(--color-cyan);
+}
+
+.error {
+  color: var(--color-red);
+}
