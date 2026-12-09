@@ -1,0 +1,109 @@
+name: CI and deploy
+
+on:
+  # Every push to main publishes the site
+  push:
+    branches: [main]
+  # Pull requests only run the checks, they never deploy
+  pull_request:
+  # "Run workflow" button in the Actions tab
+  workflow_dispatch:
+
+# One run at a time per branch. A running deploy is never cut in half: the next one waits.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            worker/package-lock.json
+
+      - name: Install site dependencies
+        run: npm ci
+
+      - name: Lint site
+        run: npm run lint
+
+      # --ignore-scripts: the tests don't need Wrangler's local runtime (workerd)
+      - name: Install Worker dependencies
+        working-directory: worker
+        run: npm ci --ignore-scripts
+
+      - name: Typecheck Worker
+        working-directory: worker
+        run: npm run typecheck
+
+      - name: Test Worker
+        working-directory: worker
+        run: npm test
+
+  build:
+    name: Build
+    needs: checks
+    runs-on: ubuntu-latest
+    env:
+      # Repository variables (Settings > Secrets and variables > Actions > Variables).
+      # Both values are public, so they are variables, not secrets.
+      VITE_CONTACT_ENDPOINT: ${{ vars.VITE_CONTACT_ENDPOINT }}
+      VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # Fail loudly instead of publishing a contact form that can't send
+      - name: Check required variables
+        run: |
+          missing=0
+          for name in VITE_CONTACT_ENDPOINT VITE_TURNSTILE_SITE_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Repository variable $name is not set"
+              missing=1
+            fi
+          done
+          exit $missing
+
+      - run: npm ci
+
+      - name: Build site
+        run: npm run build
+
+      - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
