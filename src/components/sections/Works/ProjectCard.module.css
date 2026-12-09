@@ -35,6 +35,41 @@
     filter var(--duration-base) ease;
 }
 
+.placeholder {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.5rem;
+  height: 100%;
+  background:
+    linear-gradient(135deg, rgb(252 238 9 / 0.12), transparent 60%),
+    repeating-linear-gradient(45deg, rgb(255 255 255 / 0.03) 0 10px, transparent 10px 20px),
+    var(--color-bg);
+  transition: transform var(--duration-base) ease;
+}
+
+.placeholderInitial {
+  color: var(--color-yellow);
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 20px rgb(252 238 9 / 0.5);
+}
+
+.placeholderLabel {
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.card:hover .placeholder,
+.card:focus-within .placeholder {
+  transform: scale(1.06);
+}
+
 /* Red-tinted scanlines over the image, fading out on hover */
 .media::after {
   content: '';
