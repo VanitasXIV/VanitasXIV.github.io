@@ -25,6 +25,9 @@
   --duration-fast: 150ms;
   --duration-base: 250ms;
 
+  /* Layout */
+  --navbar-height: 4.5rem;
+
   /* Custom cursors */
   --cursor-arrow: url('/cursor/arrow.png'), auto;
   --cursor-pointer: url('/cursor/link.png'), pointer;

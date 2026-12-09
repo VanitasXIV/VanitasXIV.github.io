@@ -1,0 +1,240 @@
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: var(--navbar-height);
+  transition: transform var(--duration-base) ease;
+}
+
+/*
+ * Background lives in a pseudo-element: putting backdrop-filter or a transform
+ * on .navbar itself would trap the fixed mobile menu inside the header box.
+ */
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(14 14 23 / 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgb(247 80 73 / 0.4);
+  opacity: 0;
+  transition: opacity var(--duration-base) ease;
+}
+
+.scrolled::before {
+  opacity: 1;
+}
+
+.hidden {
+  transform: translateY(-100%);
+}
+
+/* Keyboard users tabbing into the navbar always see it */
+.navbar:has(:focus-visible) {
+  transform: none;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ---------- Logo ---------- */
+
+.logo {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.logoText {
+  display: grid;
+  line-height: 1.1;
+}
+
+.logoName {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.logoRole {
+  white-space: nowrap;
+  color: var(--color-cyan);
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+/* ---------- Links ---------- */
+
+.links,
+.socials {
+  display: flex;
+  list-style: none;
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.25rem 0;
+  color: var(--color-text);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color var(--duration-fast) ease;
+}
+
+.linkIndex {
+  color: var(--color-cyan);
+  font-family: var(--font-display);
+  font-size: 0.6em;
+}
+
+/* Red bar that grows under the link on hover */
+.link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--color-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  color: var(--color-red);
+}
+
+.link:hover::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.social {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--color-text-muted);
+  transition: color var(--duration-fast) ease;
+}
+
+.social:hover,
+.social:focus-visible {
+  color: var(--color-yellow);
+}
+
+/* ---------- Hamburger ---------- */
+
+.toggle {
+  display: grid;
+  gap: 5px;
+  padding: 0.5rem;
+  border: none;
+  background: none;
+}
+
+.toggleBar {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--color-red);
+  transition:
+    transform var(--duration-base) ease,
+    opacity var(--duration-fast) ease;
+}
+
+/* Turn the three bars into an X when the menu is open */
+.toggle[aria-expanded='true'] .toggleBar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.toggle[aria-expanded='true'] .toggleBar:nth-child(2) {
+  opacity: 0;
+}
+
+.toggle[aria-expanded='true'] .toggleBar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Mobile: full-screen menu ---------- */
+
+@media (max-width: 1099px) {
+  .menu {
+    position: fixed;
+    inset: var(--navbar-height) 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-red);
+    opacity: 0;
+    visibility: hidden; /* also removes the links from keyboard focus */
+    transform: translateY(-1rem);
+    transition:
+      opacity var(--duration-base) ease,
+      transform var(--duration-base) ease,
+      visibility var(--duration-base);
+  }
+
+  .menuOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .links {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 1.75rem;
+  }
+
+  .socials {
+    gap: 1rem;
+  }
+}
+
+/* ---------- Desktop: inline menu ---------- */
+
+@media (min-width: 1100px) {
+  .toggle {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+
+  .links {
+    gap: 2rem;
+  }
+
+  .socials {
+    gap: 0.25rem;
+    padding-left: 2rem;
+    border-left: 1px solid rgb(94 246 255 / 0.3);
+  }
+}
