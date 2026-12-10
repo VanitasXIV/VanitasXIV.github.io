@@ -2,6 +2,11 @@ name = "portfolio-contact"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
+# Served at https://portfolio-contact.<subdomain>.workers.dev
+workers_dev = true
+# No extra public URLs for each uploaded version
+preview_urls = false
+
 # Public settings. Secrets (TURNSTILE_SECRET_KEY, RESEND_API_KEY) are NOT here:
 # locally they go in .dev.vars, in production use `npx wrangler secret put <NAME>`.
 [vars]
